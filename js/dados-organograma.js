@@ -185,6 +185,23 @@
   });
 
   // ===========================================================================
+  // 1B. LINKS DAS UNIDADES  (chave = nome usado na definição do card)
+  // ===========================================================================
+  // Card com link ganha um ícone no canto superior direito: seta = página da
+  // unidade no site da Câmara; tipo 'pdf' = documento para baixar.
+  // Fonte: lista "Unidades e seus contatos" da página Institucional
+  // (https://www.goiania.go.leg.br/institucional#organograma).
+  const LINKS_OFICIAIS = Object.freeze({
+    'Coordenadoria do Canal Cidadania': { url: 'https://www.goiania.go.leg.br/canalcidadania' },
+    'Comissões Legislativas': { url: 'https://www.goiania.go.leg.br/institucional/comissoes-permanentes' },
+    'Gerência de Software': { url: 'https://www.goiania.go.leg.br/institucional/organograma/gerencia-de-software-gsof' },
+    'Coordenadoria da Escola do Legislativo': { url: 'https://www.goiania.go.leg.br/institucional/organograma/escola-legislativa' },
+    'Gabinetes Parlamentares': { url: 'https://www.goiania.go.leg.br/institucional/parlamentares' },
+    'Ouvidoria Especial da Mulher': { url: 'https://www.goiania.go.leg.br/institucional/organograma/ouvidoria-da-mulher' },
+    'Gabinete da Presidência': { url: 'https://www.goiania.go.leg.br/institucional/organograma/cmg_contatosdapresidenciaediretorias.pdf', tipo: 'pdf' }
+  });
+
+  // ===========================================================================
   // 2. FERRAMENTAS PARA MONTAR A ESTRUTURA
   // ===========================================================================
 
@@ -201,6 +218,7 @@
     id: `cmg-${++proximoId}`,
     nome,
     sigla: SIGLAS_OFICIAIS[nome],
+    link: LINKS_OFICIAIS[nome], // página/documento da unidade (ver LINKS_OFICIAIS)
     dimensao: 'administrativa', // cor do card: 'administrativa' (verde) ou 'legislativa' (azul)
     macro: false,               // true = macrounidade (card em destaque)
     filhos,
