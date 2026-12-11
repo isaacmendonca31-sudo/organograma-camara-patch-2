@@ -585,3 +585,49 @@ body {
   outline: 2px dashed var(--limite-organograma);
   outline-offset: 8px;
 }
+
+/* ============================================================================
+   ÍCONE DE LINK DA UNIDADE  (canto superior direito do card)
+   Seta = página da unidade no site da Câmara (abre em nova aba).
+   .card-link-pdf = documento em PDF, em cinza e branco.
+   O pulso suave chama atenção para a saída; para em hover/foco e para quem
+   usa "reduzir movimento" no sistema.
+   ============================================================================ */
+.card-link {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--chip-fundo);
+  border: 1px solid var(--chip-borda);
+  color: var(--chip-texto);
+  text-decoration: none;
+  animation: card-link-pulso 2.2s ease-in-out infinite;
+}
+.card-link svg { width: 15px; height: 15px; display: block; }
+.card-link:hover,
+.card-link:focus-visible {
+  animation: none;
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.card-link-pdf {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #4b5563;
+}
+.card-link-pdf svg { width: 17px; height: 17px; }
+/* Nome não passa por baixo do ícone. */
+.card:has(.card-link) .card-nome { padding-right: 26px; }
+@keyframes card-link-pulso {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.20); }
+  50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-link { animation: none; }
+}
