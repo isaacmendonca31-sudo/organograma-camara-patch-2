@@ -198,8 +198,13 @@
       const d = n.data;
       const partes = [d.nome + (d.sigla ? ` (${d.sigla})` : ''), ROTULOS_DIMENSAO[dimensaoDe(d)]];
       if (d.macro) partes.push('macrounidade');
+      if (d.link) partes.push(d.link.tipo === 'pdf' ? 'possui documento em PDF' : 'possui link para a página da unidade');
       return partes.join(', ');
     }
+
+    // Ícones do link da unidade: seta = página externa; documento = PDF.
+    const ICONE_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>';
+    const ICONE_PDF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="#ffffff" stroke="#6b7280" stroke-width="1.6"/><path d="M14 2v5h5" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.6"/><text x="12.5" y="17.5" text-anchor="middle" font-size="5.2" font-weight="700" fill="#4b5563" font-family="Arial, sans-serif">PDF</text></svg>';
 
     /**
      * Cria o HTML de cada card novo. EDITAR AQUI para mudar o que aparece dentro
@@ -217,6 +222,21 @@
           el.attr('data-id', d.id);
           if (d.sigla) el.append('span').attr('class', 'card-sigla').text(d.sigla);
           el.append('span').attr('class', 'card-nome').text(d.nome);
+          if (d.link) {
+            // Ícone no canto: abre a página (ou o PDF) da unidade em nova aba,
+            // sem expandir/recolher o card (ver guarda no clique do palco).
+            const ehPdf = d.link.tipo === 'pdf';
+            el.append('a')
+              .attr('class', `card-link${ehPdf ? ' card-link-pdf' : ''}`)
+              .attr('href', d.link.url)
+              .attr('target', '_blank')
+              .attr('rel', 'noopener')
+              .attr('aria-label', ehPdf
+                ? 'Baixar PDF de contatos da Presidência e das diretorias (nova aba)'
+                : `Abrir página de ${d.nome} no site da Câmara (nova aba)`)
+              .attr('title', ehPdf ? 'Baixar PDF de contatos' : 'Abrir página da unidade')
+              .html(ehPdf ? ICONE_PDF : ICONE_LINK);
+          }
           if (temFilhos(n)) {
             // Seta: indica que o card abre e fecha.
             el.append('span').attr('class', 'card-acao').attr('aria-hidden', 'true')
@@ -605,6 +625,7 @@
 
     // Um único ouvinte no palco atende todos os cards (inclusive os criados depois).
     palco.addEventListener('click', (e) => {
+      if (e.target.closest('.card-link')) return; // link da unidade: não expande/recolhe
       const id = idDoEvento(e);
       if (!id) return;
       definirFoco(id, false);
@@ -619,6 +640,7 @@
     // Teclado: ↑/↓ percorrem os cards; → abre (ou entra no 1º filho); ← fecha (ou sobe ao
     // pai); Enter/Espaço abrem e fecham; Home/End vão ao primeiro/último.
     palco.addEventListener('keydown', (e) => {
+      if (e.target.closest('.card-link')) return; // Enter no ícone segue o link
       const id = idDoEvento(e);
       if (!id) return;
       const n = porId.get(id);
