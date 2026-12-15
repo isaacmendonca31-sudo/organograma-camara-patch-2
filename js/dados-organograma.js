@@ -188,7 +188,7 @@
   // 1B. LINKS DAS UNIDADES  (chave = nome usado na definição do card)
   // ===========================================================================
   // Card com link ganha um ícone no canto superior direito: seta = página da
-  // unidade no site da Câmara; tipo 'pdf' = documento para baixar.
+  // unidade no site da Câmara.
   // Fonte: lista "Unidades e seus contatos" da página Institucional
   // (https://www.goiania.go.leg.br/institucional#organograma).
   const LINKS_OFICIAIS = Object.freeze({
@@ -197,8 +197,7 @@
     'Gerência de Software': { url: 'https://www.goiania.go.leg.br/institucional/organograma/gerencia-de-software-gsof' },
     'Coordenadoria da Escola do Legislativo': { url: 'https://www.goiania.go.leg.br/institucional/organograma/escola-legislativa' },
     'Gabinetes Parlamentares': { url: 'https://www.goiania.go.leg.br/institucional/parlamentares' },
-    'Ouvidoria Especial da Mulher': { url: 'https://www.goiania.go.leg.br/institucional/organograma/ouvidoria-da-mulher' },
-    'Gabinete da Presidência': { url: 'https://www.goiania.go.leg.br/institucional/organograma/cmg_contatosdapresidenciaediretorias.pdf', tipo: 'pdf' }
+    'Ouvidoria Especial da Mulher': { url: 'https://www.goiania.go.leg.br/institucional/organograma/ouvidoria-da-mulher' }
   });
 
   // ===========================================================================
